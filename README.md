@@ -1,64 +1,57 @@
-# Lineer Regresyon ile Konut Fiyat Tahmini
+# House Price Prediction with Linear Regression
 
-Bu proje kapsamında **Lineer Regresyon algoritmasının çalışma mantığı, kullanım alanları ve model değerlendirme süreci** incelenmiş; öğrenilen yöntemler **King County House Sales** veri seti üzerinde konut fiyat tahmini problemiyle uygulamalı olarak test edilmiştir.
+A machine learning project that applies **Linear Regression** to the **King County House Sales** dataset to estimate house prices and compare model performance across different validation methods.
 
-Çalışma, veri analizi ve modelleme sürecinde **CRISP-DM** metodolojisi izlenerek **Weka 3.8.6** üzerinde gerçekleştirilmiştir.
+The project was completed in **Weka 3.8.6** following the **CRISP-DM** workflow, from data preparation and exploratory analysis to model evaluation.
 
-## Projenin Amacı
+## Dataset
 
-Projenin temel amacı:
+The dataset contains residential property sales from King County.
 
-- Lineer Regresyon algoritmasının ne olduğunu ve nasıl çalıştığını öğrenmek,
-- algoritmanın farklı kullanım alanlarını incelemek,
-- veri hazırlama ve modelleme adımlarını uygulamak,
-- modeli gerçek bir veri seti üzerinde test etmek,
-- farklı doğrulama yöntemleriyle model performansını değerlendirmektir.
+| Property | Value |
+|---|---:|
+| Records | 21,613 |
+| Features | 19 |
+| Missing values | 0 |
+| Dataset | King County House Sales |
 
-## Veri Seti
+Before modeling:
 
-- 21.613 konut satış kaydı
-- 19 özellik
-- Veri kaynağı: King County House Sales
-- Eksik değer bulunmamaktadır
+- `id` and `date` were removed
+- numerical features were normalized to the `[0,1]` range
+- exploratory analysis was performed to examine relationships between variables
 
-Modelleme öncesinde `id` ve `date` alanları veri setinden çıkarılmış, sayısal veriler `[0,1]` aralığına normalize edilmiştir.
+## Methodology
 
-## Kullanılan Yöntemler
+The workflow included:
 
-- Lineer Regresyon
-- Keşifçi Veri Analizi (EDA)
-- Veri Ön İşleme
-- Özellik Seçimi
-- Normalizasyon
-- %80 Eğitim / %20 Test Holdout
-- 10-Fold Cross-Validation
-- Model Performans Değerlendirmesi
+1. Exploratory Data Analysis (EDA)
+2. Data preprocessing
+3. Feature selection
+4. Normalization
+5. Linear Regression modeling
+6. 10-Fold Cross-Validation
+7. 80/20 Train-Test Holdout
+8. Model evaluation
 
-## Bulgular ve Model Sonuçları
+The analysis showed a clear positive relationship between `sqft_living` and `price`: larger living areas generally corresponded to higher sale prices in the dataset.
 
-Keşifçi veri analizi sonucunda, konutun yaşam alanı büyüklüğü (`sqft_living`) ile satış fiyatı (`price`) arasında **güçlü ve pozitif doğrusal bir ilişki** gözlemlenmiştir.
+## Model Results
 
-Bu bulgu, genel olarak yaşam alanı büyüdükçe konut satış fiyatının da artma eğiliminde olduğunu göstermektedir.
+Two validation strategies were used to evaluate the model.
 
-### 10-Fold Cross-Validation
+| Metric | 10-Fold Cross-Validation | 80/20 Train-Test |
+|---|---:|---:|
+| Correlation Coefficient (R) | **0.8356** | **0.8317** |
+| MAE | **0.0165** | **0.0169** |
+| RMSE | **0.0264** | **0.0282** |
 
-- Korelasyon Katsayısı (R): **0,8356**
-- MAE: **0,0165**
-- RMSE: **0,0264**
+The results were similar across both evaluation methods.  
+10-Fold Cross-Validation produced a slightly higher correlation coefficient and lower MAE and RMSE values.
 
-### %80 Eğitim / %20 Test
+> **Note:** `0.8356` is the correlation coefficient between predicted and actual values. It is not an accuracy score.
 
-- Korelasyon Katsayısı (R): **0,8317**
-- MAE: **0,0169**
-- RMSE: **0,0282**
-
-10-Fold Cross-Validation yöntemi, Holdout yöntemine göre daha yüksek korelasyon katsayısı ve daha düşük hata değerleri sağlamıştır.
-
-Elde edilen sonuçlar, Lineer Regresyon modelinin gerçek konut fiyatları ile güçlü ilişki gösteren tahminler üretebildiğini ve farklı doğrulama yöntemlerinde benzer performans sergilediğini göstermektedir.
-
-> `0,8356` değeri doğruluk oranı değil, model tahminleri ile gerçek değerler arasındaki korelasyon katsayısıdır.
-
-## Kullanılan Teknolojiler ve Yaklaşımlar
+## Tools and Concepts
 
 - Weka 3.8.6
 - Machine Learning
@@ -71,15 +64,17 @@ Elde edilen sonuçlar, Lineer Regresyon modelinin gerçek konut fiyatları ile g
 - Cross-Validation
 - Model Evaluation
 
-## Proje Raporu
+## Project Report
 
-📄 [Proje Raporunu Görüntüle](./HOUSE_PRICE_LINEAR_REGRESSION_FINAL_REPORT.pdf)
+📄 [View the Full Project Report](./HOUSE_PRICE_LINEAR_REGRESSION_FINAL_REPORT.pdf)
 
-Projeye ait teorik araştırma, metodoloji, veri analizi, görseller ve model sonuçları yukarıdaki proje raporunda yer almaktadır.
+The report contains the theoretical background, methodology, exploratory analysis, visualizations, model configuration, and evaluation results.
 
-> Proje Weka 3.8.6 arayüzü üzerinden gerçekleştirildiği için ayrı bir kaynak kod dosyası bulunmamaktadır.
+## Implementation Note
 
-## Geliştirenler
+The project was developed through the **Weka 3.8.6 graphical interface**, so there is no separate source-code implementation in this repository.
+
+## Authors
 
 - Mert Uğur
 - Tolga Uslu
