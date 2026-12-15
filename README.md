@@ -1,29 +1,34 @@
 # House Price Prediction with Linear Regression
 
-A machine learning project that applies **Linear Regression** to the **King County House Sales** dataset to estimate house prices and compare model performance across different validation methods.
+This project applies **Linear Regression** to the **King County House Sales** dataset to estimate residential property prices and evaluate model performance using different validation methods.
 
-The project was completed in **Weka 3.8.6** following the **CRISP-DM** workflow, from data preparation and exploratory analysis to model evaluation.
+The analysis was conducted using **Weka 3.8.6** and follows the **CRISP-DM** methodology, covering data preparation, exploratory analysis, model development, and performance evaluation.
 
 ## Dataset
 
-The dataset contains residential property sales from King County.
+The dataset contains residential property sales and associated property characteristics from King County.
 
 | Property | Value |
-|---|---:|
+| --- | --- |
+| Dataset | King County House Sales |
 | Records | 21,613 |
 | Features | 19 |
 | Missing values | 0 |
-| Dataset | King County House Sales |
 
-Before modeling:
+## Data Preprocessing
 
-- `id` and `date` were removed
-- numerical features were normalized to the `[0,1]` range
-- exploratory analysis was performed to examine relationships between variables
+The following preprocessing steps were applied before model development:
+
+- Removal of the `id` and `date` attributes
+- Feature selection
+- Normalization of numerical features to the `[0,1]` range
+- Exploratory analysis of relationships between variables
+
+The exploratory analysis identified a positive relationship between `sqft_living` and `price`, indicating that properties with larger living areas generally had higher sale prices.
 
 ## Methodology
 
-The workflow included:
+The project follows a CRISP-DM-based machine learning workflow:
 
 1. Exploratory Data Analysis (EDA)
 2. Data preprocessing
@@ -32,47 +37,40 @@ The workflow included:
 5. Linear Regression modeling
 6. 10-Fold Cross-Validation
 7. 80/20 Train-Test Holdout
-8. Model evaluation
+8. Model performance evaluation
 
-The analysis showed a clear positive relationship between `sqft_living` and `price`: larger living areas generally corresponded to higher sale prices in the dataset.
+Data preprocessing, model configuration, and evaluation were performed through the Weka graphical interface.
 
 ## Model Results
 
-Two validation strategies were used to evaluate the model.
+Two validation strategies were used to evaluate the Linear Regression model.
 
 | Metric | 10-Fold Cross-Validation | 80/20 Train-Test |
-|---|---:|---:|
+| --- | ---: | ---: |
 | Correlation Coefficient (R) | **0.8356** | **0.8317** |
-| MAE | **0.0165** | **0.0169** |
-| RMSE | **0.0264** | **0.0282** |
+| Mean Absolute Error (MAE) | **0.0165** | **0.0169** |
+| Root Mean Squared Error (RMSE) | **0.0264** | **0.0282** |
 
-The results were similar across both evaluation methods.  
-10-Fold Cross-Validation produced a slightly higher correlation coefficient and lower MAE and RMSE values.
+Both validation methods produced similar results. The 10-Fold Cross-Validation method achieved a higher correlation coefficient and lower MAE and RMSE values.
 
-> **Note:** `0.8356` is the correlation coefficient between predicted and actual values. It is not an accuracy score.
+## Technologies and Methods
 
-## Tools and Concepts
-
-- Weka 3.8.6
-- Machine Learning
-- Linear Regression
-- CRISP-DM
-- Exploratory Data Analysis (EDA)
-- Data Preprocessing
-- Feature Selection
-- Normalization
-- Cross-Validation
-- Model Evaluation
+| Area | Tools / Methods |
+| --- | --- |
+| Machine Learning Platform | Weka 3.8.6 |
+| Project Methodology | CRISP-DM |
+| Prediction Model | Linear Regression |
+| Data Analysis | Exploratory Data Analysis (EDA) |
+| Data Preparation | Data Preprocessing, Feature Selection |
+| Feature Scaling | Normalization |
+| Validation | 10-Fold Cross-Validation, 80/20 Train-Test Holdout |
+| Evaluation Metrics | Correlation Coefficient, MAE, RMSE |
 
 ## Project Report
 
-📄 [View the Full Project Report](./HOUSE_PRICE_LINEAR_REGRESSION_FINAL_REPORT.pdf)
+The project report contains the theoretical background, dataset analysis, preprocessing steps, visualizations, model configuration, validation methods, and evaluation results.
 
-The report contains the theoretical background, methodology, exploratory analysis, visualizations, model configuration, and evaluation results.
-
-## Implementation Note
-
-The project was developed through the **Weka 3.8.6 graphical interface**, so there is no separate source-code implementation in this repository.
+[View the Full Project Report (PDF)](./HOUSE_PRICE_LINEAR_REGRESSION_FINAL_REPORT.pdf)
 
 ## Authors
 
