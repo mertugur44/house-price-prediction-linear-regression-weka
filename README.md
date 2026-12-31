@@ -12,7 +12,7 @@ The dataset contains residential property sales and associated property characte
 | --- | --- |
 | Dataset | King County House Sales |
 | Records | 21,613 |
-| Features | 19 |
+| Attributes after preprocessing | 19, including the target variable |
 | Missing values | 0 |
 
 ## Data Preprocessing
@@ -50,6 +50,8 @@ Two validation strategies were used to evaluate the Linear Regression model.
 | Correlation Coefficient (R) | **0.8356** | **0.8317** |
 | Mean Absolute Error (MAE) | **0.0165** | **0.0169** |
 | Root Mean Squared Error (RMSE) | **0.0264** | **0.0282** |
+
+MAE and RMSE values are reported on the normalized `[0,1]` target scale rather than in actual currency units.
 
 Both validation methods produced similar results. The 10-Fold Cross-Validation method achieved a higher correlation coefficient and lower MAE and RMSE values.
 
